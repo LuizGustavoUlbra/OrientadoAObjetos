@@ -1,17 +1,41 @@
+import java.util.Arrays;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        PagamentoCartao pagamentoCartao = new PagamentoCartao();
-        pagamentoCartao.setNumeroCartao("1234 5678 9012 3456");
-        pagamentoCartao.setTitular("Luiz Gustavo");
+        FichaAnimal animal = new FichaAnimal("Cachorro", "Labrador", 5, "Médio");
 
-        PagamentoPix pagamentoPix = new PagamentoPix();
-        pagamentoPix.setChavePix("luiz@email.com");
-        pagamentoPix.setNomeTitular("Luiz Gustavo");
+        Tutor tutor = new Tutor(1, "Luiz", "123456789", animal);
 
-        pagamentoCartao.realizarPagamento(150);
-        pagamentoPix.realizarPagamento(75);
+        Servico banho = new Servico(
+                1,
+                "Banho",
+                50,
+                true,
+                Arrays.asList("Cachorro", "Gato")
+        );
 
+        Medicamento remedio = new Medicamento(
+                2,
+                "Vermífugo",
+                30,
+                10,
+                Arrays.asList("Cachorro")
+        );
+
+        Atendimento atendimento = new Atendimento(1, tutor);
+
+        ItemAtendimento item1 = new ItemAtendimento(banho, 1, banho.getPreco(), 0);
+        ItemAtendimento item2 = new ItemAtendimento(remedio, 2, remedio.getPreco(), 10);
+
+        atendimento.adicionarItem(item1);
+        atendimento.adicionarItem(item2);
+
+        atendimento.aplicarDesconto(5);
+
+        atendimento.finalizar();
+
+        atendimento.resumo();
     }
 }
